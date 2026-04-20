@@ -1,0 +1,133 @@
+{
+  "info": {
+    "name": "TourismGovApp - Exhaustive Microservice Validation",
+    "description": "Comprehensive mapping of every single permutation for the Notification and Reporting Microservices.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Notification Service (Standalone :8081)",
+      "item": [
+        {
+          "name": "[Broadcast] System Maintenance Alert",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": {"raw": "http://localhost:8081/notifications/broadcast", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["notifications", "broadcast"]},
+            "body": {"mode": "raw", "raw": "{\n  \"userId\": 999,\n  \"message\": \"Critical system maintenance at midnight\",\n  \"category\": \"ANNOUNCEMENT\",\n  \"subject\": \"URGENT: Maintenance\"\n}"}
+          }
+        },
+        {
+          "name": "[Create] Action Required (For Officers)",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": {"raw": "http://localhost:8081/notifications/create", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["notifications", "create"]},
+            "body": {"mode": "raw", "raw": "{\n  \"userId\": 2,\n  \"entityId\": 101,\n  \"message\": \"Please approve the new site request\",\n  \"category\": \"ACTION_REQUIRED\",\n  \"subject\": \"Action Needed: Site #101\"\n}"}
+          }
+        },
+        {
+          "name": "[Create] Transactional (For Tourists)",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": {"raw": "http://localhost:8081/notifications/create", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["notifications", "create"]},
+            "body": {"mode": "raw", "raw": "{\n  \"userId\": 1,\n  \"entityId\": 550,\n  \"message\": \"Your booking is confirmed!\",\n  \"category\": \"TRANSACTIONAL\",\n  \"subject\": \"Booking Successful\"\n}"}
+          }
+        },
+        {
+          "name": "[Create] Compliance (For Auditors)",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": {"raw": "http://localhost:8081/notifications/create", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["notifications", "create"]},
+            "body": {"mode": "raw", "raw": "{\n  \"userId\": 5,\n  \"entityId\": 99,\n  \"message\": \"Safety audit failure logged\",\n  \"category\": \"COMPLIANCE\",\n  \"subject\": \"Audit Alert\"\n}"}
+          }
+        },
+        {
+          "name": "[GET] Fetch All Notifications for User 1",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://localhost:8081/notifications?userId=1", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["notifications"], "query": [{"key": "userId", "value": "1"}]}
+          }
+        },
+        {
+          "name": "[GET] Fetch UNREAD Notifications for User 1",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://localhost:8081/notifications/unread?userId=1", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["notifications", "unread"], "query": [{"key": "userId", "value": "1"}]}
+          }
+        },
+        {
+          "name": "[GET] Fetch by Category (TRANSACTIONAL)",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://localhost:8081/notifications/user/1/TRANSACTIONAL", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["notifications", "user", "1", "TRANSACTIONAL"]}
+          }
+        },
+        {
+          "name": "[PUT] Mark Notification 1 as Read",
+          "request": {
+            "method": "PUT",
+            "url": {"raw": "http://localhost:8081/notifications/1/read?userId=1", "protocol": "http", "host": ["localhost"], "port": "8081", "path": ["notifications", "1", "read"], "query": [{"key": "userId", "value": "1"}]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Reporting Service (Standalone :8082)",
+      "item": [
+        {
+          "name": "[Generate] SITE Scope",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": {"raw": "http://localhost:8082/reports/generate", "protocol": "http", "host": ["localhost"], "port": "8082", "path": ["reports", "generate"]},
+            "body": {"mode": "raw", "raw": "{\n  \"scope\": \"SITE\",\n  \"requesterId\": 10\n}"}
+          }
+        },
+        {
+          "name": "[Generate] EVENT Scope",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": {"raw": "http://localhost:8082/reports/generate", "protocol": "http", "host": ["localhost"], "port": "8082", "path": ["reports", "generate"]},
+            "body": {"mode": "raw", "raw": "{\n  \"scope\": \"EVENT\",\n  \"requesterId\": 10\n}"}
+          }
+        },
+        {
+          "name": "[Generate] PROGRAM Scope",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": {"raw": "http://localhost:8082/reports/generate", "protocol": "http", "host": ["localhost"], "port": "8082", "path": ["reports", "generate"]},
+            "body": {"mode": "raw", "raw": "{\n  \"scope\": \"PROGRAM\",\n  \"requesterId\": 10\n}"}
+          }
+        },
+        {
+          "name": "[Generate] COMPLIANCE Scope",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": {"raw": "http://localhost:8082/reports/generate", "protocol": "http", "host": ["localhost"], "port": "8082", "path": ["reports", "generate"]},
+            "body": {"mode": "raw", "raw": "{\n  \"scope\": \"COMPLIANCE\",\n  \"requesterId\": 10\n}"}
+          }
+        },
+        {
+          "name": "[GET] Fetch Report History for User",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://localhost:8082/reports/history?userId=10", "protocol": "http", "host": ["localhost"], "port": "8082", "path": ["reports", "history"], "query": [{"key": "userId", "value": "10"}]}
+          }
+        },
+        {
+          "name": "[GET] Fetch Report History (Filtered by EVENT scope)",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://localhost:8082/reports/history?userId=10&scope=EVENT", "protocol": "http", "host": ["localhost"], "port": "8082", "path": ["reports", "history"], "query": [{"key": "userId", "value": "10"}, {"key": "scope", "value": "EVENT"}]}
+          }
+        }
+      ]
+    }
+  ]
+}
