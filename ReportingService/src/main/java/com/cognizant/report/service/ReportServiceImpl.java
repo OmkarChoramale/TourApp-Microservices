@@ -1,3 +1,5 @@
+package com.cognizant.report.service;
+
 import com.cognizant.report.client.*;
 import com.cognizant.report.dto.*;
 import com.cognizant.report.enums.ReportScope;
